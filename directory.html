@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>目录 · 聆听</title>
+<meta name="description" content="聆听 · 目录 —— 全部单曲与合集的分类索引。">
+<link rel="icon" href="assets/icon/neteasecloudmusic.10d87180.svg">
+<link rel="stylesheet" href="assets/css/base.909bfcb0.css">
+<link rel="stylesheet" href="assets/css/directory.9dd07843.css">
+</head>
+<body>
+
+<!-- ==================== 顶部菜单栏 ==================== -->
+<header class="appbar" id="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      </span>
+      <span class="brand-name">聆听</span>
+    </a>
+    <div class="appbar-spacer"></div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="menu" id="menu">
+    <div class="menu-inner">
+      <a href="index.html">首页</a>
+      <a href="directory.html" class="active">目录</a>
+      <a href="#" aria-disabled="true">广场</a>
+    </div>
+  </nav>
+</header>
+
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+
+<main class="dir">
+
+  <!-- ==================== 标题区 ==================== -->
+  <div class="dir-head">
+    <div class="eyebrow">目录</div>
+    <h1 class="dir-title">全部内容</h1>
+    <p class="dir-summary">共 6 首单曲 · 1 个合集</p>
+  </div>
+
+  <!-- ==================== 目录树 ==================== -->
+  <!-- 数据在构建时由 asset/index/index.md 与 MusicResource 注入 -->
+  <div class="dir-tree" id="dirTree">
+    <details class="dir-group" id="dirGroup0" open>
+      <summary class="dir-group-head">
+                <span class="dir-caret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="dir-name">精选</span>
+        <span class="dir-count">1</span>
+      </summary>
+      <ul class="dir-list">
+        <li class="dir-item"><a class="dir-link" href="s0003.html">義</a></li>
+      </ul>
+    </details>
+    <details class="dir-group" id="dirGroup1">
+      <summary class="dir-group-head">
+                <span class="dir-caret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="dir-name">单曲</span>
+        <span class="dir-count">6</span>
+      </summary>
+      <ul class="dir-list">
+        <li class="dir-item"><a class="dir-link" href="s0001.html">Sugar</a></li>
+        <li class="dir-item"><a class="dir-link" href="s0002.html">Animals</a></li>
+        <li class="dir-item"><a class="dir-link" href="s0003.html">義</a></li>
+        <li class="dir-item"><a class="dir-link" href="s0004.html">荼蘼</a></li>
+        <li class="dir-item"><a class="dir-link" href="s0005.html">Sharks</a></li>
+        <li class="dir-item"><a class="dir-link" href="s0006.html">Enemy</a></li>
+      </ul>
+    </details>
+    <details class="dir-group" id="dirGroup2">
+      <summary class="dir-group-head">
+                <span class="dir-caret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="dir-name">合集</span>
+        <span class="dir-count">1</span>
+      </summary>
+      <ul class="dir-list">
+        <li class="dir-item dir-item-group">
+          <details class="dir-sub">
+          <summary class="dir-sub-head">
+                    <span class="dir-caret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            <span class="dir-name">你大概率听过但说不出名的曲子-摇滚/流行</span>
+            <span class="dir-count">3</span>
+          </summary>
+          <ul class="dir-list dir-list-sub">
+            <li class="dir-item"><a class="dir-link" href="s0002.html">Animals</a></li>
+            <li class="dir-item"><a class="dir-link" href="s0005.html">Sharks</a></li>
+            <li class="dir-item"><a class="dir-link" href="s0006.html">Enemy</a></li>
+          </ul>
+          </details>
+        </li>
+      </ul>
+    </details>
+  </div>
+
+</main>
+
+<script src="assets/js/base.ce89edce.js"></script>
+<script src="assets/js/directory.f366ebc4.js"></script>
+</body>
+</html>
