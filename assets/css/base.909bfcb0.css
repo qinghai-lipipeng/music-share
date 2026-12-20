@@ -1,0 +1,180 @@
+/* ============================================================
+   聆听 · 全站基础样式（设计令牌 + 顶栏 + 汉堡菜单）
+   风格：Material Design 3（配色见 docs/page-styles/All.md）
+   本文件不包含页面专有样式，各页面样式单独引入。
+   ============================================================ */
+
+:root{
+  /* 浅色模式 */
+  --bg:#FAF9F6;
+  --surface:#FFFFFF;
+  --surface-container:#F1EFEA;
+  --surface-container-high:#E8E5DE;
+  --card-border:rgba(0,0,0,.09);
+  --accent:#29B6F6;
+  --accent-strong:#0288D1;
+  --accent-soft:rgba(41,182,246,.14);
+  --on-bg:#1B1B19;
+  --on-surface-variant:#6B6A65;
+  --outline:rgba(0,0,0,.14);
+
+  --radius-s:10px;
+  --radius-m:16px;
+  --radius-l:22px;
+  --radius-full:999px;
+
+  --ease:cubic-bezier(.2,0,0,1);
+  --ease-emph:cubic-bezier(.05,.7,.1,1);
+  --dur:220ms;
+
+  --font:"Roboto","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1115;
+    --surface:#171A20;
+    --surface-container:#1D212A;
+    --surface-container-high:#262B36;
+    --card-border:rgba(255,255,255,.10);
+    /* 深色模式强调色取浅色模式同源色并提亮，保证在 #0F1115 背景上有足够对比 */
+    --accent:#29B6F6;
+    --accent-strong:#7BD0FB;
+    --accent-soft:rgba(41,182,246,.16);
+    --on-bg:#E8E6E1;
+    --on-surface-variant:#9CA3AF;
+    --outline:rgba(255,255,255,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--on-bg);
+  line-height:1.7;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(760px 380px at 6% -8%, var(--accent-soft), transparent 62%),
+    radial-gradient(680px 360px at 96% 2%, rgba(41,182,246,.08), transparent 60%);
+  background-attachment:fixed;
+}
+
+/* ============================================================
+   顶部菜单栏
+   ============================================================ */
+.appbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--bg);
+  border-bottom:1px solid transparent;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+.appbar.scrolled{
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter:blur(18px) saturate(1.6);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  border-bottom-color:var(--outline);
+}
+.appbar-inner{
+  max-width:1000px;margin:0 auto;
+  padding:14px 24px;
+  display:flex;align-items:center;gap:14px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;color:inherit;
+}
+.brand-icon{
+  width:40px;height:40px;border-radius:var(--radius-m);
+  display:grid;place-items:center;flex:none;
+  background:var(--accent-soft);color:var(--accent-strong);
+}
+.brand-icon svg{width:22px;height:22px;fill:currentColor;display:block}
+.brand-name{font-size:21px;font-weight:500;letter-spacing:.4px}
+.appbar-spacer{flex:1}
+
+/* 汉堡按钮 */
+.menu-btn{
+  width:42px;height:42px;border:none;border-radius:var(--radius-full);
+  background:transparent;cursor:pointer;position:relative;flex:none;
+  transition:background var(--dur) var(--ease);
+}
+.menu-btn:hover{background:var(--surface-container)}
+.menu-btn span{
+  position:absolute;left:11px;width:20px;height:2px;border-radius:2px;
+  background:var(--on-bg);
+  transition:transform var(--dur) var(--ease-emph),opacity var(--dur) var(--ease);
+}
+.menu-btn span:nth-child(1){top:16px}
+.menu-btn span:nth-child(2){top:24px}
+.menu-btn.open span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+
+/* 展开的菜单面板 —— 以覆盖方式浮在正文之上，不挤压页面内容 */
+.menu-scrim{
+  position:fixed;inset:0;z-index:28;
+  background:rgba(0,0,0,.28);
+  opacity:0;visibility:hidden;
+  transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur);
+}
+.menu-scrim.open{
+  opacity:1;visibility:visible;
+  transition:opacity var(--dur) var(--ease),visibility 0s linear 0s;
+}
+
+.menu{
+  position:absolute;top:100%;left:0;right:0;z-index:29;
+  background:var(--bg);
+  border-bottom:1px solid var(--outline);
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  opacity:0;visibility:hidden;
+  transform:translateY(-10px);
+  transform-origin:top center;
+  transition:opacity 160ms var(--ease),
+             transform 240ms var(--ease-emph),
+             visibility 0s linear 240ms;
+}
+.menu.open{
+  opacity:1;visibility:visible;
+  transform:translateY(0);
+  transition:opacity 160ms var(--ease),
+             transform 240ms var(--ease-emph),
+             visibility 0s linear 0s;
+}
+.menu-inner{
+  max-width:1000px;margin:0 auto;padding:8px 24px 18px;
+  display:flex;flex-direction:column;gap:2px;
+}
+.menu a{
+  text-decoration:none;color:var(--on-bg);
+  font-size:16px;padding:10px 14px;border-radius:var(--radius-s);
+  opacity:0;transform:translateY(-6px);
+  transition:opacity 150ms var(--ease),transform 200ms var(--ease-emph),
+             background var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+.menu.open a{opacity:1;transform:translateY(0)}
+.menu a:hover{background:var(--surface-container);color:var(--accent-strong)}
+.menu a.active{color:var(--accent-strong);font-weight:500}
+
+@media (max-width:640px){
+  .appbar-inner{padding:12px 18px}
+  .menu-inner{padding:4px 18px 16px}
+}
+
+/* ============================================================
+   动效降级
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
