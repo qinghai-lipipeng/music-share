@@ -1,0 +1,154 @@
+/* ============================================================
+   聆听 · 门户页（首页）样式
+   依赖：assets/css/base.css（设计令牌、顶栏、汉堡菜单）
+   效果说明见 docs/page-styles/Home.md
+   ============================================================ */
+
+main.home{
+  max-width:1000px;margin:0 auto;
+  padding:min(16vh,132px) 24px 96px;
+}
+
+/* ============================================================
+   第一眼：主副标题（左对齐）
+   ============================================================ */
+.hero{margin-bottom:clamp(56px,9vw,104px)}
+.hero-title{
+  font-size:clamp(44px,11vw,92px);
+  line-height:1.05;font-weight:600;letter-spacing:2px;
+}
+.hero-subtitle{
+  margin-top:10px;
+  font-size:clamp(16px,3vw,22px);
+  letter-spacing:6px;
+  color:var(--on-surface-variant);
+}
+
+/* ============================================================
+   正文文字板块
+   ============================================================ */
+.block{margin-bottom:clamp(52px,8vw,92px)}
+.block-text{
+  font-size:clamp(17px,2.4vw,21px);
+  line-height:1.9;
+  max-width:34em;
+}
+.block-text p + p{margin-top:1em}
+
+/* 板块二：文字在左，图标在右 */
+.block-split{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.block-split .block-text{flex:1 1 420px}
+.block-art{
+  flex:0 0 auto;
+  width:min(220px,44vw);
+  height:min(180px,36vw);
+  position:relative;
+}
+
+/* 网易云与 B 站图标：B 站在上、网易云在下，伪 3D 叠放 */
+.art-badge{
+  position:absolute;
+  display:grid;place-items:center;
+  border-radius:var(--radius-l);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  border:1px solid var(--card-border);
+}
+.art-badge img{display:block;width:56px;height:56px}
+.art-netease{
+  right:0;bottom:0;
+  width:104px;height:104px;
+  transform:rotate(-6deg);
+}
+.art-bilibili{
+  left:0;top:0;
+  width:104px;height:104px;
+  transform:rotate(6deg);
+  box-shadow:0 6px 12px rgba(0,0,0,.10),0 18px 38px rgba(0,0,0,.14);
+}
+@media (prefers-color-scheme: dark){
+  .art-bilibili{box-shadow:0 6px 12px rgba(0,0,0,.5),0 18px 38px rgba(0,0,0,.55)}
+}
+
+/* 板块三的行动入口 */
+.cta{
+  color:var(--accent-strong);
+  text-decoration:none;
+  font-weight:600;
+  padding:2px 4px;
+  border-radius:var(--radius-s);
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+.cta:hover{background:var(--accent-soft)}
+
+/* ============================================================
+   板块浮现动画（首次进入视口时）
+   ============================================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity 620ms var(--ease),transform 620ms var(--ease-emph);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ============================================================
+   移动端提示弹窗（不使用警示性颜色）
+   ============================================================ */
+.hint{
+  position:fixed;inset:0;z-index:40;
+  display:grid;place-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.32);
+  opacity:0;
+  transition:opacity var(--dur) var(--ease);
+}
+.hint[hidden]{display:none}
+.hint.open{opacity:1}
+.hint-card{
+  width:min(360px,100%);
+  padding:26px 24px 22px;
+  border-radius:var(--radius-l);
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  text-align:center;
+  transform:translateY(14px) scale(.98);
+  transition:transform 320ms var(--ease-emph);
+}
+.hint.open .hint-card{transform:translateY(0) scale(1)}
+.hint-badge{
+  width:56px;height:56px;margin:0 auto 14px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-strong);
+}
+.hint-badge svg{width:28px;height:28px;fill:currentColor}
+.hint-title{font-size:19px;font-weight:600;margin-bottom:10px}
+.hint-body{font-size:14.5px;color:var(--on-surface-variant);margin-bottom:20px}
+.hint-btn{
+  width:100%;
+  padding:11px 18px;
+  border:none;border-radius:var(--radius-full);
+  background:var(--accent);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:500;
+  cursor:pointer;
+  transition:background var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.hint-btn:hover{background:var(--accent-strong)}
+.hint-btn:active{transform:translateY(1px)}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:640px){
+  main.home{padding:56px 18px 72px}
+  .hero{margin-bottom:52px}
+  .block{margin-bottom:48px}
+  .block-split{gap:24px}
+  .block-art{
+    width:100%;height:150px;
+    display:flex;align-items:center;justify-content:center;gap:16px;
+  }
+  .art-netease,.art-bilibili{position:static;width:96px;height:96px}
+  .art-netease{transform:rotate(-6deg)}
+  .art-bilibili{transform:rotate(6deg)}
+}
