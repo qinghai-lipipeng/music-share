@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 曲名 -->
+<title>義 · 聆听</title>
+<meta name="description" content="義 —— 三省 / 星尘">
+<link rel="icon" href="assets/icon/neteasecloudmusic.10d87180.svg">
+<link rel="stylesheet" href="assets/css/base.909bfcb0.css">
+<link rel="stylesheet" href="assets/css/single.56e211de.css">
+</head>
+<body>
+
+<!-- ==================== 顶部菜单栏 ==================== -->
+<header class="appbar" id="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      </span>
+      <span class="brand-name">聆听</span>
+    </a>
+    <div class="appbar-spacer"></div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="menu" id="menu">
+    <div class="menu-inner">
+      <a href="index.html">首页</a>
+      <a href="#" aria-disabled="true">目录</a>
+      <a href="#" aria-disabled="true">广场</a>
+    </div>
+  </nav>
+</header>
+
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+
+<main>
+  <article class="song">
+
+    <!-- ==================== 标题区 ==================== -->
+    <div class="song-head">
+      <div class="eyebrow">单曲</div>
+      <!-- 曲名不加书名号 -->
+      <h1 class="song-title">義</h1>
+      <!-- 创作者：多个用 <span class="sep">·</span> 分隔 -->
+      <div class="song-artists"><span>三省</span><span class="sep">·</span><span>星尘</span></div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ==================== 简介 ==================== -->
+    <!-- 简介中的换行会原样保留（CSS white-space:pre-wrap）；
+         没有简介时，本段连同后面的分隔线一起不生成 -->
+    <p class="intro">MV真的好看，去看！
+前缀几个打鼓点营造氛围，电吉他来了就开始叙事。主歌先是空荡荡的伴奏，介绍背景。电吉他再来，故事开始。衔接段加入笛子和一个人的打哈声，一滑一滑的。最后吼一声且鼓点加密，来到副歌。副歌速度感马上提起来，一段打戏。空置几秒，再来一段主歌。但这次电吉他从开头就在，紧迫了不少。再来一次的衔接段变得更加一跳一跳的，“叮”的音色给与了节奏。再立马接一段新旋律，先铺垫一下。最后一遍副歌，全曲氛围到了最高点。最后来段主歌旋律，交代一下结局。
+总体来说，好～</p>
+
+    <hr class="divider">
+
+    <!-- ==================== 网易云外链播放卡片 ==================== -->
+    <!-- 仅当资源文件里 "网易云外链" = true 时保留本段，否则整段删除 -->
+    <div class="player-card">
+      <div class="player-box" id="playerBox">
+        <div class="placeholder"></div>
+        <iframe id="playerFrame" title="義 — 网易云音乐播放器"
+                data-song-id="3420412407"
+                frameborder="no" border="0" marginwidth="0" marginheight="0"
+                scrolling="no" allow="autoplay; encrypted-media"
+                width="330" height="86"></iframe>
+        <div class="player-mask" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 来源跳转链接 ==================== -->
+    <!-- 网易云链接：仅当 "网易云" = true 时保留 -->
+    <!-- B站链接：仅当 "B站" = true 时保留，每个 BV 号一条，
+         显示文字取配置文件里的标题（如 MV / 现场版 / 翻唱名） -->
+    <div class="sources">
+      <a class="source" href="https://music.163.com/song?id=3420412407" target="_blank" rel="noopener noreferrer">
+        <img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="19" height="19">
+        <span>点击此处前往网易云</span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="source" href="https://www.bilibili.com/video/BV18zuz6HEdr" target="_blank" rel="noopener noreferrer">
+        <img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="19" height="19">
+        <span>MV</span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+
+  </article>
+</main>
+
+<script src="assets/js/base.ce89edce.js"></script>
+<script src="assets/js/single.bbf3ae73.js"></script>
+</body>
+</html>
