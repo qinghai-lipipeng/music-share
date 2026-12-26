@@ -1,0 +1,115 @@
+/* ============================================================
+   聆听 · 合集页样式
+   依赖：assets/css/base.css（设计令牌、顶栏、汉堡菜单）
+   展示方式与广场页一致：图标、曲名、创作者名
+   ============================================================ */
+
+main.col{
+  max-width:1000px;margin:0 auto;
+  padding:52px 24px 96px;
+}
+
+/* ============================================================
+   标题区
+   ============================================================ */
+.col-head{margin-bottom:34px}
+.eyebrow{
+  font-size:12.5px;letter-spacing:2.4px;text-transform:uppercase;
+  color:var(--accent-strong);font-weight:600;margin-bottom:10px;
+}
+.col-title{
+  font-size:clamp(28px,5.4vw,40px);
+  line-height:1.2;font-weight:600;letter-spacing:.5px;
+}
+.col-summary{
+  margin-top:10px;
+  font-size:15px;color:var(--on-surface-variant);
+}
+
+/* 合集简介（没有简介时本段与分隔线都不生成） */
+.col-intro{
+  font-size:16.5px;color:var(--on-bg);
+  white-space:pre-wrap;
+  margin-bottom:26px;
+}
+.divider{
+  height:1px;border:none;background:var(--outline);margin:26px 0;
+}
+
+/* ============================================================
+   曲目列表
+   ============================================================ */
+.col-list{
+  list-style:none;
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-l);
+  background:var(--surface);
+  box-shadow:0 1px 2px rgba(0,0,0,.03);
+  overflow:hidden;
+}
+
+.col-item{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 18px;
+  transition:background var(--dur) var(--ease);
+}
+.col-item + .col-item{border-top:1px solid var(--outline)}
+.col-item:hover{background:var(--accent-soft)}
+
+/* 左侧来源图标：网易云与 B 站伪 3D 叠放，B 站在上 */
+.col-icons{
+  flex:none;
+  position:relative;
+  width:30px;height:30px;
+}
+.col-icon{
+  position:absolute;
+  display:grid;place-items:center;
+  border-radius:var(--radius-s);
+  background:var(--surface-container);
+  box-shadow:0 1px 2px rgba(0,0,0,.06);
+}
+.col-icon img{display:block;width:18px;height:18px}
+.col-icon-netease{
+  left:0;bottom:0;
+  width:24px;height:24px;
+  transform:rotate(-6deg);
+}
+.col-icon-bilibili{
+  right:0;top:0;
+  width:24px;height:24px;
+  transform:rotate(6deg);
+  z-index:1;
+  box-shadow:0 2px 5px rgba(0,0,0,.14);
+}
+.col-icon-empty{position:static}
+
+/* 曲名 */
+.col-name{
+  flex:none;
+  max-width:52%;
+  font-size:16px;font-weight:500;
+  text-decoration:none;color:var(--on-bg);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:color var(--dur) var(--ease);
+}
+.col-name:hover{color:var(--accent-strong);text-decoration:underline}
+
+/* 创作者名 */
+.col-artists{
+  flex:1;
+  min-width:0;
+  font-size:14px;color:var(--on-surface-variant);
+  text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:640px){
+  main.col{padding:36px 18px 72px}
+  .col-item{padding:12px 16px;gap:10px}
+  .col-name{font-size:15px;max-width:50%}
+  .col-artists{font-size:13px}
+}
