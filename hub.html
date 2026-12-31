@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广场 · 聆听</title>
+<meta name="description" content="聆听 · 广场 —— 全站单曲一览。">
+<link rel="icon" href="assets/icon/neteasecloudmusic.10d87180.svg">
+<link rel="stylesheet" href="assets/css/base.b766ab4c.css">
+<link rel="stylesheet" href="assets/css/collection.faa5d3e9.css">
+<link rel="stylesheet" href="assets/css/hub.85b8d107.css">
+</head>
+<body>
+
+<!-- ==================== 顶部菜单栏 ==================== -->
+<header class="appbar" id="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      </span>
+      <span class="brand-name">聆听</span>
+    </a>
+    <div class="appbar-spacer"></div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="menu" id="menu">
+    <div class="menu-inner">
+      <a href="index.html">首页</a>
+      <a href="directory.html">目录</a>
+      <a href="hub.html" class="active">广场</a>
+    </div>
+  </nav>
+</header>
+
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+
+<main class="col">
+
+  <!-- ==================== 标题区 ==================== -->
+  <div class="col-head">
+    <div class="eyebrow">广场</div>
+    <h1 class="col-title">全部单曲</h1>
+    <p class="col-summary">共 24 首</p>
+  </div>
+
+  <!-- ==================== 搜索栏 ==================== -->
+  <!-- 纯前端过滤：按曲名、创作者名、标签匹配 -->
+  <div class="hub-search">
+    <label class="hub-search-box">
+      <svg class="hub-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="hub-search-input" id="hubSearch" type="search" placeholder="搜索曲名、创作者或标签" autocomplete="off" aria-label="搜索曲名、创作者或标签">
+    </label>
+    <span class="hub-count" id="hubCount" aria-live="polite"></span>
+  </div>
+
+  <!-- ==================== 曲目列表 ==================== -->
+  <!-- 展示方式与合集页一致：图标、曲名、创作者 -->
+  <ul class="col-list" id="hubList">
+      <li class="col-item" tabindex="0" data-search="sugar maroon 5 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0001.html">Sugar</a>
+        <span class="col-artists">Maroon 5</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="animals maroon 5 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0002.html">Animals</a>
+        <span class="col-artists">Maroon 5</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="義 三省 星尘 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0003.html">義</a>
+        <span class="col-artists">三省 / 星尘</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="荼蘼 evalia-爱娃 星尘 星尘">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0004.html">荼蘼</a>
+        <span class="col-artists">Evalia-爱娃 / 星尘</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="sharks imagine dragons ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0005.html">Sharks</a>
+        <span class="col-artists">Imagine Dragons</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="enemy imagine dragons ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0006.html">Enemy</a>
+        <span class="col-artists">Imagine Dragons</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="witch doctor the cartoons ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0007.html">Witch Doctor</a>
+        <span class="col-artists">The Cartoons</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="如春 门尼 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0008.html">如春</a>
+        <span class="col-artists">门尼</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="casual jyxthree9 istarwish ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0009.html">Casual</a>
+        <span class="col-artists">JYXthree9 / iStArWisH</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="saving us rn11157 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0010.html">Saving Us</a>
+        <span class="col-artists">RN11157</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="rise flame3721 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0011.html">Rise</a>
+        <span class="col-artists">Flame3721</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="dust from my eyes 浩林hali 松哲x2 sgz ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0012.html">Dust From My Eyes</a>
+        <span class="col-artists">浩林Hali / 松哲x2 Sgz</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="休憩パーク w1llox ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0013.html">休憩パーク</a>
+        <span class="col-artists">W1lLOX</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="quickzap sunsetstation ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0014.html">Quickzap</a>
+        <span class="col-artists">SunsetStation</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="don&#x27;t know better(vip mix) starsky_dream ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0015.html">Don&#x27;t Know Better(VIP Mix)</a>
+        <span class="col-artists">Starsky_Dream</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="utopia lyxberg ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0016.html">Utopia</a>
+        <span class="col-artists">Lyxberg</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="all i wanted was u 落烨 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0017.html">All I Wanted Was U</a>
+        <span class="col-artists">落烨</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="夢のファンタジア fire_sans ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0018.html">夢のファンタジア</a>
+        <span class="col-artists">Fire_Sans</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="paradise 桀里ovo ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0019.html">Paradise</a>
+        <span class="col-artists">桀里ovo</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="wander the sacred realm yhalone ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0020.html">Wander the Sacred Realm</a>
+        <span class="col-artists">YHalone</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="夏(feat.诗岸) 7h3rm 诗岸 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0021.html">夏(feat.诗岸)</a>
+        <span class="col-artists">7h3rm / 诗岸</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="驰 芝麻mochi evalia ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0022.html">驰</a>
+        <span class="col-artists">芝麻Mochi / Evalia</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="红绣花 门尼 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0023.html">红绣花</a>
+        <span class="col-artists">门尼</span>
+      </li>
+      <li class="col-item" tabindex="0" data-search="東二環快速線 灼音choir 洛天依 ">
+        <span class="col-icons"><span class="col-icon col-icon-netease"><img src="assets/icon/neteasecloudmusic.10d87180.svg" alt="" width="18" height="18"></span><span class="col-icon col-icon-bilibili"><img src="assets/icon/bilibili-tv.c1e06c1f.svg" alt="" width="18" height="18"></span></span>
+        <a class="col-name" href="s0024.html">東二環快速線</a>
+        <span class="col-artists">灼音Choir / 洛天依</span>
+      </li>
+  </ul>
+
+  <!-- ==================== 无结果提示 ==================== -->
+  <p class="hub-empty" id="hubEmpty" hidden>没有找到匹配的曲目。</p>
+
+</main>
+
+<script src="assets/js/base.ce89edce.js"></script>
+<script src="assets/js/collection.a6432251.js"></script>
+<script src="assets/js/hub.8a7e31ce.js"></script>
+</body>
+</html>
