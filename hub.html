@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/icon/neteasecloudmusic.10d87180.svg">
 <link rel="stylesheet" href="assets/css/base.b766ab4c.css">
 <link rel="stylesheet" href="assets/css/collection.faa5d3e9.css">
-<link rel="stylesheet" href="assets/css/hub.85b8d107.css">
+<link rel="stylesheet" href="assets/css/hub.54d46f9c.css">
 </head>
 <body>
 
@@ -47,14 +47,17 @@
   </div>
 
   <!-- ==================== 搜索栏 ==================== -->
-  <!-- 纯前端过滤：按曲名、创作者名、标签匹配 -->
-  <div class="hub-search">
+  <!-- 纯前端过滤：按曲名、创作者名、标签匹配。
+       输入后需点击「搜索」按钮或在输入框回车才会执行搜索。 -->
+  <form class="hub-search" id="hubSearchForm" role="search">
     <label class="hub-search-box">
       <svg class="hub-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input class="hub-search-input" id="hubSearch" type="search" placeholder="搜索曲名、创作者或标签" autocomplete="off" aria-label="搜索曲名、创作者或标签">
     </label>
+    <button class="hub-search-btn" id="hubSearchBtn" type="submit">搜索</button>
+    <button class="hub-search-reset" id="hubSearchReset" type="button" hidden>清除</button>
     <span class="hub-count" id="hubCount" aria-live="polite"></span>
-  </div>
+  </form>
 
   <!-- ==================== 曲目列表 ==================== -->
   <!-- 展示方式与合集页一致：图标、曲名、创作者 -->
@@ -188,6 +191,6 @@
 
 <script src="assets/js/base.ce89edce.js"></script>
 <script src="assets/js/collection.a6432251.js"></script>
-<script src="assets/js/hub.8a7e31ce.js"></script>
+<script src="assets/js/hub.3db1ebf6.js"></script>
 </body>
 </html>
