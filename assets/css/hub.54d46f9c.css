@@ -1,0 +1,96 @@
+/* ============================================================
+   聆听 · 广场页样式
+   依赖：assets/css/base.css（设计令牌、顶栏、汉堡菜单）
+        assets/css/collection.css（曲目列表样式，与合集页共用）
+   效果说明见 docs/page-styles/Hub.md
+   ============================================================ */
+
+/* ============================================================
+   搜索栏
+   ============================================================ */
+.hub-search{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:20px;
+}
+.hub-search-box{
+  flex:1;
+  min-width:0;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 16px;
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-full);
+  background:var(--surface);
+  box-shadow:0 1px 2px rgba(0,0,0,.03);
+  transition:border-color var(--dur) var(--ease),
+             box-shadow var(--dur) var(--ease);
+}
+.hub-search-box:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.hub-search-icon{
+  flex:none;
+  width:18px;height:18px;
+  color:var(--on-surface-variant);
+}
+.hub-search-input{
+  flex:1;
+  min-width:0;
+  border:none;outline:none;background:transparent;
+  font-family:inherit;font-size:15px;
+  color:var(--on-bg);
+}
+.hub-search-input::placeholder{color:var(--on-surface-variant)}
+
+/* 搜索按钮：输入后需点击它（或在输入框回车）才会执行搜索 */
+.hub-search-btn{
+  flex:none;
+  padding:10px 22px;
+  border:none;border-radius:var(--radius-full);
+  background:var(--accent);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:500;
+  cursor:pointer;
+  transition:background var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.hub-search-btn:hover{background:var(--accent-strong)}
+.hub-search-btn:active{transform:translateY(1px)}
+
+/* 清除按钮：仅在有生效的搜索词时出现 */
+.hub-search-reset{
+  flex:none;
+  padding:10px 16px;
+  border:1px solid var(--card-border);border-radius:var(--radius-full);
+  background:var(--surface);
+  font-family:inherit;font-size:14.5px;
+  color:var(--on-surface-variant);
+  cursor:pointer;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+.hub-search-reset:hover{background:var(--surface-container);color:var(--on-bg)}
+.hub-search-reset[hidden]{display:none}
+
+/* 搜索框右侧的结果计数 */
+.hub-count{
+  flex:none;
+  font-size:13px;
+  color:var(--on-surface-variant);
+}
+
+/* ============================================================
+   无结果提示
+   ============================================================ */
+.hub-empty{
+  padding:28px 4px;
+  text-align:center;
+  font-size:15px;
+  color:var(--on-surface-variant);
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:640px){
+  .hub-search{flex-wrap:wrap;gap:10px}
+  .hub-search-box{flex:1 1 100%}
+  .hub-count{text-align:right;margin-left:auto}
+}
